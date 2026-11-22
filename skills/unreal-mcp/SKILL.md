@@ -54,6 +54,7 @@ Apply relevant project conventions within the user's requested scope. Authoring 
 - `references/theconstructor.md`: combining TheConstructor and Epic tools, finding installed guides, and handling live assets, patterns, and batched operations.
 - `references/setup.md`: first-time MCP server setup, client configuration, and optional proxy installation.
 - `references/operations.md`: console commands, settings, proxy recovery, and troubleshooting for missing tools or failed calls.
+- `references/live-verification.md`: checking an edit's real result on a disposable map copy, a headless editor, direct JSON-RPC calls, Undo/Redo, settling and measuring generated output.
 
 ## Companion skills
 
