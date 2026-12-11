@@ -7,7 +7,7 @@ description: "Inspect, edit, and run Unreal Editor workflows using BitConstructo
 
 Use the connected Unreal Editor tools to inspect and change the user’s project. Discover the installed identifiers. Current projects use BitConstructor and Modular. Earlier installations may report TheConstructor and Dungeon.
 
-For plugin operations, read [Using BitConstructor with Epic](references/theconstructor.md). For stairs, start with [Take a stair from blockout to kit art](references/theconstructor.md#take-a-stair-from-blockout-to-kit-art). It covers dimensioning, choosing stock or remodelled parts, handing work to Blender, and verifying the standing result.
+For plugin operations, read [Using BitConstructor with Epic](references/theconstructor.md). For a stair, load the installed **Modular Authoring** skill and start at **Take a stair from blockout to kit art**. The [native skill paths](references/theconstructor.md#take-a-stair-from-blockout-to-kit-art) also cover a Blender handoff.
 
 Epic's connection commonly appears as `unreal-mcp` or `unreal-mcp-proxy`; the direct plugin connection uses a project-specific server name. Confirm the intended editor/project before combining operations across connections. See [setup](references/setup.md) for configuration.
 
@@ -51,7 +51,7 @@ Apply relevant project conventions within the user's requested scope. Authoring 
 
 ## Reference files
 
-- `references/theconstructor.md` covers the procedural stair workflow, artist orders, live assets, installed guides and Epic tool dispatch.
+- `references/theconstructor.md` identifies the installed guides and their discovery routes, live asset owners and Epic tool dispatch.
 - `references/setup.md`: first-time MCP server setup, client configuration, and optional proxy installation.
 - `references/operations.md`: console commands, settings, proxy recovery, and troubleshooting for missing tools or failed calls.
 - `references/live-verification.md`: checking an edit's real result on a disposable map copy, a headless editor, direct JSON-RPC calls, Undo/Redo, settling and measuring generated output.
