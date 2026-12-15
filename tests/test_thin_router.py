@@ -69,12 +69,23 @@ class ThinRouter(unittest.TestCase):
         body = self.files[ROUTER]
         self.assertLessEqual(len(body.splitlines()), 85)
         self.assertNotRegex(body, r"\b(?:modular_|room_|feature_|pcg_|ABC)\w*")
+        description = re.search(r"^description: (.+)$", body.split("---", 2)[1], re.MULTILINE)
+        self.assertIsNotNone(description)
+        for trigger in ("PCG", "PCG_", "Widgets", "WBP_", "Behavior Trees", "State Trees"):
+            self.assertRegex(description.group(1), rf"\b{re.escape(trigger)}\b")
         for term in ("list_toolsets", "describe_toolset", "call_tool", "AgentSkillToolset",
                      "ListSkills", "GetSkills", "resources/list", "resources/read",
-                     "Choose one for each operation", "Preserve recoverability",
+                     "Choose one for each operation; do not repeat a mutation through the other route",
+                     "Preserve recoverability", "Avoid saves that would accept uncommitted drafts",
+                     "Follow the project's build convention", "Not every successful tool has a success flag",
                      "Wait for compilation", "Control concurrent calls",
                      "Read the result's contract", "Mind PIE"):
             self.assertIn(term, body)
+        self.assertIn(
+            "A retired endpoint's absence is not a reason to recreate it, infer a renamed alias, "
+            "or fall back immediately to unrestricted Python. Discover the owning operation first.",
+            self.files["skills/unreal-mcp/references/operations.md"],
+        )
 
     def test_skill_boundary(self):
         body = self.files["skills/unreal-skill/SKILL.md"]

@@ -1,6 +1,6 @@
 ---
 name: unreal-mcp
-description: "Use for live Unreal Editor inspection, edits and execution over MCP. Recognize .uproject files, Content Browser, Outliner, PlayerStart, UE C++ types and macros, and assets such as BP_, WBP_, M_, MI_, NS_, CR_, SK_, SM_ and ABP_. Covers actors, levels, Blueprints, materials, meshes, animation, Niagara, Sequencer, Control Rig, GAS, automation and compilation. Installed plugins such as BitConstructor can register toolsets and Agent Skills alongside Epic's. Skip conceptual and documentation-only requests."
+description: "Use for live Unreal Editor inspection, edits and execution over MCP. Recognize .uproject files, Content Browser, Outliner, PlayerStart, UE C++ types and macros, and assets such as BP_, WBP_, PCG_, M_, MI_, NS_, CR_, SK_, SM_ and ABP_. Covers actors, levels, Blueprints, Widgets, PCG, Behavior Trees, State Trees, materials, meshes, animation, Niagara, Sequencer, Control Rig, GAS, automation and compilation. Installed plugins such as BitConstructor can register toolsets and Agent Skills alongside Epic's. Skip conceptual and documentation-only requests."
 ---
 
 # Unreal MCP
