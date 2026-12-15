@@ -1,5 +1,5 @@
 {
-  "description": "TheConstructor Unreal Engine Skills project detection",
+  "description": "BitConstructor Unreal Engine Skills project detection",
   "hooks": {
     "SessionStart": [
       {

@@ -33,7 +33,7 @@ UnrealEditor.exe <project>.uproject <startup map> -unattended -nop4 -nosplash -N
 
 The MCP server must start with the editor (see [setup](setup.md)). Wait until a read-only call succeeds before sending anything else. Use only the installed binaries: do not compile while this editor is running. Run one editor per project at a time.
 
-## Call the direct TheConstructor server without an MCP client
+## Call the direct BitConstructor server without an MCP client
 
 A script can call the direct server with JSON-RPC 2.0 over HTTP. Take the URL and the authorization header from the project's `.mcp.json`. The token comes from the environment variable that file names.
 
@@ -53,11 +53,11 @@ w = u.get_editor_subsystem(u.UnrealEditorSubsystem).get_editor_world()
 u.SystemLibrary.execute_console_command(w, 'TRANSACTION UNDO')   # or 'TRANSACTION REDO'
 ```
 
-This has worked in a headless (`-NullRHI -unattended`) UE 5.8 editor. The plain console command `Undo` did nothing there, and `unreal.EditorTransactionLibrary` is not available in that build. The command returns no result, so read the state afterwards to confirm what it undid. One Undo reverts one transaction: count the mutations you made. Undo or Redo on a managed dungeon room starts regeneration, so wait for it to settle before reading output.
+This has worked in a headless (`-NullRHI -unattended`) UE 5.8 editor. The plain console command `Undo` did nothing there, and `unreal.EditorTransactionLibrary` is not available in that build. The command returns no result, so read the state afterwards to confirm what it undid. One Undo reverts one transaction: count the mutations you made. Undo or Redo on a managed procedural or modular actor can start regeneration. Follow its domain guide's status check before reading output.
 
 ## Wait for generation to settle
 
-A write can return before its generated output exists. After each mutation, poll the owning domain's status until it reports current output, following that domain's guide (for dungeon rooms, the room-sync Preview status). Only then read the generated output. A busy or pending status is not a failure; record it and poll again.
+A write can return before its generated output exists. After each mutation, poll the owning domain's status until it reports current output, following the domain guide's status check for the managed procedural or modular actor. Only then read the generated output. A busy or pending status is not a failure; record it and poll again.
 
 ## Measure the output
 

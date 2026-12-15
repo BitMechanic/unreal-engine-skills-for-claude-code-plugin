@@ -1,11 +1,11 @@
 # First-Time MCP Server Setup
 
-Read this for first-time Epic MCP configuration or optional proxy installation. Steps 1-3 configure direct HTTP access. Step 4 adds a proxy that keeps the client session open while Unreal is unavailable. Step 5 covers TheConstructor alongside Epic.
+Read this for first-time Epic MCP configuration or optional proxy installation. Steps 1-3 configure direct HTTP access. Step 4 adds a proxy that keeps the client session open while Unreal is unavailable. Step 5 covers BitConstructor alongside Epic.
 
 The goal is three things:
 1. Enable the `ModelContextProtocol` and `AllToolsets` plugins in the project.
 2. Make the editor auto-start the MCP server on launch.
-3. Generate the `.mcp.json` Claude Code reads to connect.
+3. Configure the MCP client for this editor. Claude Code reads `.mcp.json`, and Codex reads `.codex/config.toml` in a trusted project.
 
 Walk the user through them in order. Do not skip the user's `.uproject` edit silently. Confirm the file path first.
 
@@ -54,7 +54,7 @@ ServerUrlPath=/mcp
 
 A command-line alternative also works: pass `-ModelContextProtocolStartServer` (and optionally `-ModelContextProtocolPort=<port>`) to the editor. Prefer the `.ini` because it's persistent.
 
-## 3. Generate `.mcp.json`
+## 3. Configure the MCP client
 
 The editor does not write `.mcp.json` on its own. Either run a console command from inside the editor, or hand-write the file.
 
@@ -79,6 +79,15 @@ The destination depends on the build kind:
 ```
 
 Adjust the URL if the port or path was overridden in step 2.
+
+For Codex, use `ModelContextProtocol.GenerateClientConfig Codex` or add the HTTP entry to the project's `.codex/config.toml`. Give simultaneous editor hosts distinct names and ports. For example, a host configured on port 16669 can use the following entry.
+
+```toml
+[mcp_servers.unreal-mcp-project]
+url = "http://127.0.0.1:16669/mcp"
+```
+
+Run `codex mcp get unreal-mcp-project` from the project to check the client entry. Verify the live editor separately with `list_toolsets` and the discovered `SceneTools.get_current_level` call. Its returned map path identifies the editor serving the tools.
 
 ## 4. Optional: install the proxy
 
@@ -120,15 +129,17 @@ To restore the direct HTTP entry, run the same command with `uninstall` instead 
 
 The proxy stores catalogs in the operating system's user cache directory. Scope includes configuration path, proxy path, engine build identity, and client protocol version. It does not supply a fixed Unreal tool catalog. See the engine's `Extras/Proxy/README.md` for cache behavior and transport limits in your build.
 
-## 5. TheConstructor
+## 5. BitConstructor
 
-Enable the TheConstructor Unreal plugin in the intended project using its installed plugin identity (`TheConstructor`). Keep its existing endpoint configuration. This skill package does not install the Unreal plugin or rename its classes.
+Older installations used `TheConstructor`.
 
-With an integrated build, Epic's toolset listing also includes TheConstructor categories, named `TheConstructor.<Category>`. Describe and call those through Epic's existing connection. If a category is absent, inspect the installed plugin/build and initialization log rather than inventing a registry alias.
+Enable the BitConstructor Unreal plugin in the intended project using its installed plugin identity (`BitConstructor`). Keep its existing endpoint configuration. This skill package does not install the Unreal plugin or rename its classes.
 
-The direct TheConstructor MCP connection exposes its native tools plus the domain guide/index resources. It is a separate service, not a duplicate direct connection to Epic's optional proxy. Reuse its configured connection or obtain its actual endpoint from the plugin's startup log/settings; do not assume Epic's `/mcp` URL or a universal port. Epic's client-config generator configures Epic's service, not this second service.
+With an integrated build, Epic's toolset listing also includes BitConstructor categories, named `BitConstructor.<Category>`. Describe and call those through Epic's existing connection. If a category is absent, inspect the installed plugin/build and initialization log rather than inventing a registry alias.
 
-Both connections must target the intended editor/project. Verify each required route with a read-only call. An Epic adapter category does not imply that TheConstructor's resource guides or every direct-only operation are exposed through Epic.
+The direct BitConstructor MCP connection exposes its native tools plus the domain guide/index resources. It is a separate service, not a duplicate direct connection to Epic's optional proxy. Reuse its configured connection or obtain its actual endpoint from the plugin's startup log/settings; do not assume Epic's `/mcp` URL or a universal port. Epic's client-config generator configures Epic's service, not this second service.
+
+Both connections must target the intended editor/project. Verify each required route with a read-only call. An Epic adapter category does not imply that BitConstructor's resource guides or every direct-only operation are exposed through Epic.
 
 ## Verifying
 
